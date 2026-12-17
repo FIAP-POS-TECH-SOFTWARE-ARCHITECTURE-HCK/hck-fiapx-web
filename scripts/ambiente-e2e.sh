@@ -33,6 +33,13 @@ parar() {
 		kill "$pid" 2>/dev/null || true
 		rm -f "$arquivo"
 	done
+	# No Git Bash do Windows o pid guardado é do bash, não do node: encerra quem escuta nas portas.
+	if command -v taskkill >/dev/null 2>&1; then
+		for porta in 3000 3001 3002 3003 3004; do
+			netstat -ano | awk -v p=":$porta" '$2 ~ p"$" && $4 == "LISTENING" { print $5 }' | sort -u |
+				while read -r winpid; do taskkill /F /PID "$winpid" >/dev/null 2>&1 || true; done
+		done
+	fi
 	docker compose -f "$WEB_DIR/scripts/docker-compose.e2e.yml" down >/dev/null 2>&1 || true
 	log "processos e dependências parados"
 }
