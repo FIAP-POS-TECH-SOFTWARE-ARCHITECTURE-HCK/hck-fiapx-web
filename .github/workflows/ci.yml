@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: FIAP-POS-TECH-SOFTWARE-ARCHITECTURE-HCK/.github/.github/workflows/ci-servico-node.yml@main
+    with:
+      servico: web
+      # A web não consome eventos nem tem integração com Testcontainers; o fluxo completo é o e2e.
+      tem-integracao: false
+      confere-contrato: false

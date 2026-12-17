@@ -1,0 +1,48 @@
+{
+	"name": "hck-fiapx-web",
+	"version": "0.0.1",
+	"description": "Página web do FIAP X (Nuxt)",
+	"private": true,
+	"license": "UNLICENSED",
+	"type": "module",
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"build": "nuxt build",
+		"dev": "nuxt dev",
+		"start": "node .output/server/index.mjs",
+		"postinstall": "nuxt prepare",
+		"format": "prettier --write app server test e2e",
+		"lint": "eslint . --fix",
+		"lint:check": "eslint . && nuxt typecheck",
+		"test": "vitest run",
+		"test:cov": "vitest run --coverage",
+		"sonar:scan": "bash scripts/sonar-quality-gate.sh"
+	},
+	"dependencies": {
+		"nuxt": "^4.7.1",
+		"vue": "^3.5.47",
+		"vue-router": "^5.7.3",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@nuxt/eslint-config": "^1.17.0",
+		"@nuxt/test-utils": "^4.5.0",
+		"@playwright/test": "^1.66.0",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/node": "^22.20.8",
+		"@vitest/coverage-v8": "^5.1.2",
+		"@vue/test-utils": "^2.6.0",
+		"eslint": "^9.39.5",
+		"eslint-config-prettier": "^10.2.0",
+		"eslint-plugin-prettier": "^5.5.7",
+		"happy-dom": "^21.0.4",
+		"playwright-core": "^1.66.0",
+		"prettier": "^3.10.3",
+		"tailwindcss": "^4.3.5",
+		"typescript": "~5.9",
+		"vitest": "^5.1.2",
+		"vue-tsc": "^3.4.3"
+	}
+}
