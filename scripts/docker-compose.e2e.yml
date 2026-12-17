@@ -1,0 +1,29 @@
+# Dependências do e2e local. Portas configuráveis para não colidir com outros containers da máquina.
+name: hck-fiapx-e2e
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: fiapx
+      POSTGRES_PASSWORD: fiapx
+      POSTGRES_DB: fiapx_auth_local
+    ports: ["${E2E_PORTA_POSTGRES:-5432}:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fiapx"]
+      interval: 2s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    ports: ["${E2E_PORTA_REDIS:-6379}:6379"]
+
+  ministack:
+    image: ministackorg/ministack:1.6.1
+    environment:
+      MINISTACK_REGION: us-east-1
+    ports: ["4566:4566"]
+
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports: ["8025:8025", "1025:1025"]

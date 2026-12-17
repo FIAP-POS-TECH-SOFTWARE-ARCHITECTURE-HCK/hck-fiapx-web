@@ -44,3 +44,23 @@ npm run lint:check   # ESLint e checagem de tipos
 npm test             # servidor (BFF) e componentes
 npm run test:cov     # com cobertura (mínimo de 80%)
 ```
+
+## Teste e2e
+
+Roda o fluxo completo no navegador (cadastro, envio de 3 arquivos, status, download do zip, e-mail de falha, exclusão e saída) com os 4 serviços e a web rodando juntos. Requer Node 22, Docker e ffmpeg, e os repositórios dos serviços clonados ao lado deste (`../hck-fiapx-*`).
+
+```bash
+npm run e2e:fixtures            # gera os vídeos de teste em e2e/fixtures (não versionados)
+npx playwright install chromium
+npm run e2e:ambiente            # Postgres, Redis, MiniStack, Mailpit, os 4 serviços e a web
+npm run e2e
+npm run e2e:ambiente -- --parar
+```
+
+Os logs de cada serviço ficam em `.e2e/logs`. Para Postgres ou Redis em outra porta, use `E2E_PORTA_POSTGRES` e `E2E_PORTA_REDIS`; para serviços em outras pastas, `AUTH_DIR`, `VIDEO_DIR`, `PROCESSOR_DIR` e `NOTIFICATION_DIR`.
+
+No GitHub, o workflow `E2E` roda esse fluxo a cada push na `develop`, com a `develop` de cada serviço. Ele não é check obrigatório.
+
+## Deploy
+
+Os manifestos ficam em `k8s/` (2 a 4 réplicas, Ingress em `/`, auth e video pelos Services do cluster). O workflow `CD` publica em homolog a cada push na `develop` e em prod a cada push na `main`.
