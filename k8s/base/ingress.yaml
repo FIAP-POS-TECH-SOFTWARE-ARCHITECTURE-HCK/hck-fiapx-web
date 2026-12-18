@@ -1,0 +1,20 @@
+# Tudo que não é /api/* (páginas e /bff/*) vem para a web. As rotas /api/auth e /api/videos
+# são prefixos mais longos e o ingress-nginx dá preferência a elas.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: hck-fiapx-web
+  labels:
+    app: hck-fiapx-web
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: hck-fiapx-web
+                port:
+                  name: http

@@ -18,7 +18,10 @@
 		"lint:check": "eslint . && nuxt typecheck",
 		"test": "vitest run",
 		"test:cov": "vitest run --coverage",
-		"sonar:scan": "bash scripts/sonar-quality-gate.sh"
+		"sonar:scan": "bash scripts/sonar-quality-gate.sh",
+		"e2e": "playwright test",
+		"e2e:ambiente": "bash scripts/ambiente-e2e.sh",
+		"e2e:fixtures": "bash scripts/gerar-fixtures.sh"
 	},
 	"dependencies": {
 		"nuxt": "^4.7.1",

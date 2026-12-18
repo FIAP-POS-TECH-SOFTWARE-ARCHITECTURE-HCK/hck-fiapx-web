@@ -1,0 +1,12 @@
+# A web não tem segredos: o CD cria o Secret hck-fiapx-web-secrets vazio e o Deployment não o usa.
+# As chamadas do servidor para auth e video ficam dentro do cluster, pelos Services.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hck-fiapx-web-config
+  labels:
+    app: hck-fiapx-web
+data:
+  PORT: "3000"
+  NUXT_AUTH_URL: http://hck-fiapx-auth-service
+  NUXT_VIDEO_URL: http://hck-fiapx-video-service

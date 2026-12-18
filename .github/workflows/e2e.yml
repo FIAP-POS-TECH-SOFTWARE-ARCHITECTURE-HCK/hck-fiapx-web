@@ -1,0 +1,59 @@
+name: E2E
+
+# Fluxo completo no navegador com os 4 serviços e a web rodando juntos. É pesado, então roda só no
+# push para develop (e manual) e não é check obrigatório.
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: hck-fiapx-web
+      - name: Serviços (develop)
+        run: |
+          for repo in hck-fiapx-auth-service hck-fiapx-video-service hck-fiapx-processor hck-fiapx-notification-service; do
+            git clone --depth 1 --branch develop "https://github.com/${{ github.repository_owner }}/$repo.git" "$repo"
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Dependências da web
+        working-directory: hck-fiapx-web
+        run: npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Fixtures
+        working-directory: hck-fiapx-web
+        run: npm run e2e:fixtures
+      - name: Ambiente
+        working-directory: hck-fiapx-web
+        run: npm run e2e:ambiente
+      - name: E2E
+        working-directory: hck-fiapx-web
+        run: npm run e2e
+      - name: Logs
+        if: failure()
+        working-directory: hck-fiapx-web
+        run: for f in .e2e/logs/*.log; do echo "::group::$f"; tail -80 "$f"; echo "::endgroup::"; done
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-relatorio
+          path: |
+            hck-fiapx-web/playwright-report
+            hck-fiapx-web/test-results
+          retention-days: 7
+      - name: Parar
+        if: always()
+        working-directory: hck-fiapx-web
+        run: npm run e2e:ambiente -- --parar
