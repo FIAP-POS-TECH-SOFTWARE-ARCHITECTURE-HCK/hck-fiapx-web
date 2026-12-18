@@ -1,0 +1,17 @@
+node_modules
+.nuxt
+.output
+coverage
+.git
+.github
+.claude
+.superpowers
+.scannerwork
+test
+e2e
+test-results
+playwright-report
+*.log
+.env
+.env.*
+!.env.example
