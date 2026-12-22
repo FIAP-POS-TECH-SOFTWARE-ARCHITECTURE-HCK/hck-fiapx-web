@@ -26,9 +26,20 @@ test.beforeAll(() => {
 test("cadastro, envio de vídeos, status, download, exclusão e saída", async ({ page }) => {
 	const email = `e2e-${Date.now()}@exemplo.com`;
 	const senha = "senha-e2e-123";
+	// Qualquer bloqueio da CSP (script, estilo ou envio ao S3) aparece como erro no console.
+	const violacoesCsp: string[] = [];
+	page.on("console", (msg) => {
+		if (msg.type() === "error" && /Content Security Policy/i.test(msg.text())) violacoesCsp.push(msg.text());
+	});
 
 	// 1) cadastro (entra automaticamente) e saída
-	await page.goto("/cadastro");
+	const resposta = await page.goto("/cadastro");
+	const cabecalhos = resposta!.headers();
+	expect(cabecalhos["content-security-policy"]).toMatch(/script-src 'self' 'nonce-[^']+'/);
+	expect(cabecalhos["content-security-policy"]).toContain("frame-ancestors 'none'");
+	expect(cabecalhos["x-content-type-options"]).toBe("nosniff");
+	expect(cabecalhos["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+	expect(cabecalhos["x-powered-by"]).toBeUndefined();
 	await page.getByLabel("Nome").fill("Pessoa do Teste");
 	await page.getByLabel("E-mail").fill(email);
 	await page.getByLabel("Senha").fill(senha);
@@ -91,4 +102,6 @@ test("cadastro, envio de vídeos, status, download, exclusão e saída", async (
 	await expect(page).toHaveURL(/\/entrar$/);
 	await page.goto("/videos");
 	await expect(page).toHaveURL(/\/entrar\?voltar=(%2F|\/)videos$/);
+
+	expect(violacoesCsp).toEqual([]);
 });

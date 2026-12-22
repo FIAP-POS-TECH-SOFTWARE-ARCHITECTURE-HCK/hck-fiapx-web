@@ -27,6 +27,8 @@ Nuxt 4 em SSR. O navegador conversa só com o servidor Nuxt (e com o S3, no envi
 | ---------------------------------- | ----------------------- | ------------------------------------------------------------------- |
 | `NUXT_AUTH_URL`                    | `http://localhost:3001` | Auth por dentro do cluster                                          |
 | `NUXT_VIDEO_URL`                   | `http://localhost:3002` | Video por dentro do cluster                                         |
+| `NUXT_HSTS`                        | `false`                 | Envia `Strict-Transport-Security` (ligado no k8s, atrás de HTTPS)   |
+| `NUXT_CSP_CONEXOES`                | bucket S3 em us-east-1  | Origens do envio direto ao S3 na CSP (`connect-src`)                |
 | `NUXT_PUBLIC_TAMANHO_MAXIMO_BYTES` | `524288000`             | Limite mostrado e validado no navegador (o servidor valida de novo) |
 | `PORT`                             | `3000`                  | Porta HTTP                                                          |
 

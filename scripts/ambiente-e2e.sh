@@ -142,7 +142,7 @@ esperar_http http://localhost:3004/health notification
 log "build da web"
 (cd "$WEB_DIR" && npm run build >"$ESTADO/logs/web-build.log" 2>&1) || falhar "build da web falhou"
 [ ! -e "$ESTADO/web.pid" ] || kill "$(cat "$ESTADO/web.pid")" 2>/dev/null || true
-(cd "$WEB_DIR" && NUXT_AUTH_URL=http://localhost:3001 NUXT_VIDEO_URL=http://localhost:3002 PORT=3000 HOST=127.0.0.1 NODE_ENV=production \
+(cd "$WEB_DIR" && NUXT_AUTH_URL=http://localhost:3001 NUXT_VIDEO_URL=http://localhost:3002 NUXT_CSP_CONEXOES=http://localhost:4566 PORT=3000 HOST=127.0.0.1 NODE_ENV=production \
 	node .output/server/index.mjs >"$ESTADO/logs/web.log" 2>&1 &
 	echo $! >"$ESTADO/web.pid")
 esperar_http http://localhost:3000/health web

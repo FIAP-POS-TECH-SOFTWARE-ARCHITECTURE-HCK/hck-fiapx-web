@@ -10,3 +10,5 @@ data:
   PORT: "3000"
   NUXT_AUTH_URL: http://hck-fiapx-auth-service
   NUXT_VIDEO_URL: http://hck-fiapx-video-service
+  # A borda é HTTPS (API Gateway): o navegador passa a exigir HTTPS neste domínio.
+  NUXT_HSTS: "true"
