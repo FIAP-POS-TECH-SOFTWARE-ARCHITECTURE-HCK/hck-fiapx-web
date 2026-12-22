@@ -56,7 +56,8 @@ command -v ffmpeg >/dev/null || falhar "ffmpeg não encontrado (o processor prec
 
 esperar_http() {
 	local url="$1" nome="$2" limite=$((SECONDS + ${3:-120}))
-	until curl -fsS -o /dev/null "$url"; do
+	# Redirecionamento do shell: com MSYS_NO_PATHCONV=1, o curl do Git Bash não acha o -o /dev/null.
+	until curl -fsS "$url" >/dev/null; do
 		[ "$SECONDS" -lt "$limite" ] || falhar "$nome não respondeu em $url (veja $ESTADO/logs)"
 		sleep 2
 	done
