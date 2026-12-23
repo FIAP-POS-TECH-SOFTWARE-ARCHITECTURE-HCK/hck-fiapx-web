@@ -27,6 +27,9 @@ Nuxt 4 em SSR. O navegador conversa só com o servidor Nuxt (e com o S3, no envi
 
 ## Como rodar localmente
 
+> Primeira vez no projeto? O [guia de execução](https://github.com/FIAP-POS-TECH-SOFTWARE-ARCHITECTURE-HCK/hck-fiapx-infra-db/blob/main/docs/guia-de-execucao.md) mostra o passo a passo do zero: clonar os repositórios, rodar
+> tudo localmente e subir numa conta do AWS Academy.
+
 **Só a web**, apontando para auth e video rodando em 3001 e 3002 (cada um sobe com o próprio `docker-compose.dev.yml`; veja o README deles):
 
 ```bash
