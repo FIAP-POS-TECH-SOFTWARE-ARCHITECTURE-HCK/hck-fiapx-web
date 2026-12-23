@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps<{ id: string; rotulo: string; tipo?: string; erro?: string; autocomplete?: string; dica?: string }>();
+const props = defineProps<{ id: string; rotulo: string; tipo?: string; erro?: string; preenchimento?: string; dica?: string }>();
 const valor = defineModel<string>({ required: true });
 const descricao = computed(() =>
 	[props.dica ? `${props.id}-dica` : "", props.erro ? `${props.id}-erro` : ""].filter(Boolean).join(" "),
@@ -14,7 +14,7 @@ const descricao = computed(() =>
 			v-model="valor"
 			:type="tipo ?? 'text'"
 			:name="id"
-			:autocomplete="autocomplete"
+			:autocomplete="preenchimento"
 			:aria-invalid="erro ? 'true' : undefined"
 			:aria-describedby="descricao || undefined"
 			class="rounded border border-slate-300 px-3 py-2"

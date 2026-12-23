@@ -34,7 +34,14 @@ export function correlacaoDa(event: H3Event): string {
 
 function urlBase(servico: Servico): string {
 	const config = useRuntimeConfig();
-	return (servico === "auth" ? config.authUrl : config.videoUrl).replace(/\/+$/, "");
+	return semBarrasNoFim(servico === "auth" ? config.authUrl : config.videoUrl);
+}
+
+/** Tira as barras do fim da URL sem regex (a `/\/+$/` pode ter custo quadrático numa sequência longa de barras). */
+function semBarrasNoFim(url: string): string {
+	let fim = url.length;
+	while (fim > 0 && url[fim - 1] === "/") fim--;
+	return url.slice(0, fim);
 }
 
 function encaminhadoPara(event: H3Event): string | undefined {

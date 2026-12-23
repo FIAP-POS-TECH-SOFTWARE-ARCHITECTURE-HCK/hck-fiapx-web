@@ -17,7 +17,7 @@ export const VIDEO_URL = "http://video.interno";
 
 /** As mesmas rotas que o Nitro monta a partir de server/routes. */
 export function criarServidor() {
-	vi.stubGlobal("useRuntimeConfig", () => ({ authUrl: `${AUTH_URL}/`, videoUrl: VIDEO_URL }));
+	vi.stubGlobal("useRuntimeConfig", () => ({ authUrl: `${AUTH_URL}///`, videoUrl: VIDEO_URL }));
 	const router = createRouter()
 		.post("/bff/auth/entrar", entrar)
 		.post("/bff/auth/cadastro", cadastro)

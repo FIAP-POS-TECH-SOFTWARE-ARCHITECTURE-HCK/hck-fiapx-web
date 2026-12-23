@@ -25,6 +25,24 @@ const preencher = async (pagina: Awaited<ReturnType<typeof mountSuspended>>, cam
 	for (const [id, valor] of Object.entries(campos)) await pagina.find(`#${id}`).setValue(valor);
 };
 
+describe("preenchimento automático do navegador", () => {
+	it.each([
+		["cadastro", Cadastro, { nome: "name", email: "email", senha: "new-password" }],
+		["entrar", Entrar, { email: "email", senha: "current-password" }],
+		["conta", Conta, { confirmacao: "off" }],
+	] as const)("%s marca cada campo com o autocomplete certo", async (_nome, pagina, esperado) => {
+		if (pagina === Conta) {
+			endpoint("/bff/auth/me", "GET", () => USUARIO);
+			useState("usuario").value = USUARIO;
+		}
+		const montada = await mountSuspended(pagina);
+		await assentar();
+		for (const [id, valor] of Object.entries(esperado)) {
+			expect(montada.find(`input#${id}`).attributes("autocomplete")).toBe(valor);
+		}
+	});
+});
+
 describe("cadastro", () => {
 	it("mostra os erros de validação sem chamar a API", async () => {
 		const chamadas = endpoint("/bff/auth/cadastro", "POST", () => ({}));
