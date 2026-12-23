@@ -26,7 +26,8 @@ falhar() {
 	exit 1
 }
 
-parar() {
+# Encerra os processos de uma rodada anterior (pids guardados e quem escuta nas portas 3000 a 3004).
+parar_processos() {
 	for arquivo in "$ESTADO"/*.pid; do
 		[ -e "$arquivo" ] || continue
 		pid="$(cat "$arquivo")"
@@ -40,6 +41,10 @@ parar() {
 				while read -r winpid; do taskkill /F /PID "$winpid" >/dev/null 2>&1 || true; done
 		done
 	fi
+}
+
+parar() {
+	parar_processos
 	docker compose -f "$WEB_DIR/scripts/docker-compose.e2e.yml" down >/dev/null 2>&1 || true
 	log "processos e dependências parados"
 }
@@ -53,6 +58,10 @@ for pasta in "$AUTH_DIR" "$VIDEO_DIR" "$PROCESSOR_DIR" "$NOTIFICATION_DIR"; do
 	[ -f "$pasta/package.json" ] || falhar "serviço não encontrado em $pasta"
 done
 command -v ffmpeg >/dev/null || falhar "ffmpeg não encontrado (o processor precisa dele)"
+
+# Uma rodada anterior que falhou no meio deixa serviços rodando: eles seguram as portas e, no Windows,
+# os arquivos do Prisma que o build regenera.
+parar_processos
 
 esperar_http() {
 	local url="$1" nome="$2" limite=$((SECONDS + ${3:-120}))
@@ -141,7 +150,8 @@ esperar_http http://localhost:3004/health notification
 
 # 4) Web (build de produção, como no container)
 log "build da web"
-(cd "$WEB_DIR" && npm run build >"$ESTADO/logs/web-build.log" 2>&1) || falhar "build da web falhou"
+(cd "$WEB_DIR" && { [ -d node_modules ] || npm ci --no-audit --no-fund >"$ESTADO/logs/web-install.log" 2>&1; } &&
+	npm run build >"$ESTADO/logs/web-build.log" 2>&1) || falhar "build da web falhou (veja $ESTADO/logs/web-build.log)"
 [ ! -e "$ESTADO/web.pid" ] || kill "$(cat "$ESTADO/web.pid")" 2>/dev/null || true
 (cd "$WEB_DIR" && NUXT_AUTH_URL=http://localhost:3001 NUXT_VIDEO_URL=http://localhost:3002 NUXT_CSP_CONEXOES=http://localhost:4566 PORT=3000 HOST=127.0.0.1 NODE_ENV=production \
 	node .output/server/index.mjs >"$ESTADO/logs/web.log" 2>&1 &
