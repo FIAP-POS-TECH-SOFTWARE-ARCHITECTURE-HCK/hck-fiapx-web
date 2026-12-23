@@ -40,8 +40,15 @@ async function entrar() {
 		<h1 class="mb-4 text-2xl font-semibold">Entrar</h1>
 		<Aviso v-if="expirou" class="mb-4">Sua sessão expirou. Entre de novo para continuar.</Aviso>
 		<form class="flex flex-col gap-4" novalidate @submit.prevent="entrar">
-			<CampoTexto id="email" v-model="form.email" rotulo="E-mail" tipo="email" autocomplete="email" :erro="erros.email" />
-			<CampoTexto id="senha" v-model="form.senha" rotulo="Senha" tipo="password" autocomplete="current-password" :erro="erros.senha" />
+			<CampoTexto id="email" v-model="form.email" rotulo="E-mail" tipo="email" preenchimento="email" :erro="erros.email" />
+			<CampoTexto
+				id="senha"
+				v-model="form.senha"
+				rotulo="Senha"
+				tipo="password"
+				preenchimento="current-password"
+				:erro="erros.senha"
+			/>
 			<Aviso v-if="erroGeral" tipo="erro">{{ erroGeral }}</Aviso>
 			<button type="submit" class="rounded bg-blue-700 px-4 py-2 font-medium text-white disabled:opacity-60" :disabled="enviando">
 				{{ enviando ? "Entrando..." : "Entrar" }}

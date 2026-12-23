@@ -45,7 +45,7 @@ async function excluirConta() {
 			<h2 id="titulo-excluir" class="text-lg font-semibold text-red-800">Excluir conta</h2>
 			<p class="mt-1">Seus vídeos e arquivos .zip são apagados. Isso não pode ser desfeito.</p>
 			<form class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end" @submit.prevent="excluirConta">
-				<CampoTexto id="confirmacao" v-model="confirmacao" :rotulo="`Digite ${CONFIRMACAO} para confirmar`" autocomplete="off" />
+				<CampoTexto id="confirmacao" v-model="confirmacao" :rotulo="`Digite ${CONFIRMACAO} para confirmar`" preenchimento="off" />
 				<button type="submit" class="rounded bg-red-700 px-4 py-2 font-medium text-white disabled:opacity-50" :disabled="!podeExcluir">
 					{{ excluindo ? "Excluindo..." : "Excluir minha conta" }}
 				</button>

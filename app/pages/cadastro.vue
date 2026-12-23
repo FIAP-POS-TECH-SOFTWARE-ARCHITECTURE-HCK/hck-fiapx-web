@@ -42,14 +42,14 @@ async function cadastrar() {
 	<section class="mx-auto max-w-md">
 		<h1 class="mb-4 text-2xl font-semibold">Criar conta</h1>
 		<form class="flex flex-col gap-4" novalidate @submit.prevent="cadastrar">
-			<CampoTexto id="nome" v-model="form.nome" rotulo="Nome" autocomplete="name" :erro="erros.nome" />
-			<CampoTexto id="email" v-model="form.email" rotulo="E-mail" tipo="email" autocomplete="email" :erro="erros.email" />
+			<CampoTexto id="nome" v-model="form.nome" rotulo="Nome" preenchimento="name" :erro="erros.nome" />
+			<CampoTexto id="email" v-model="form.email" rotulo="E-mail" tipo="email" preenchimento="email" :erro="erros.email" />
 			<CampoTexto
 				id="senha"
 				v-model="form.senha"
 				rotulo="Senha"
 				tipo="password"
-				autocomplete="new-password"
+				preenchimento="new-password"
 				dica="Pelo menos 8 caracteres."
 				:erro="erros.senha"
 			/>
